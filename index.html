@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Austin!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #ffd1ff);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #d4005d;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            display: none; /* Initially hidden */
+            transition: transform 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.1); }
+
+        /* Second Page Styling */
+        #second-page {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .message {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px;
+            background: linear-gradient(to right, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Floating Elements */
+        .floating {
+            position: fixed;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="first-page" class="container">
+        <h1>Happy Birthday Austin 🎂</h1>
+        <button id="click-me" class="btn" onclick="showNextPage()">Ithu Click Cheyyamo?</button>
+    </div>
+
+    <div id="second-page" class="container">
+        <h2 class="message">Best wishes from Ayona</h2>
+        <div class="message" style="font-size: 1.8rem;">Stay Long ✨</div>
+        <div class="message" style="font-size: 1.8rem;">Enjoy Your Day 🥳</div>
+        <div class="message" style="font-size: 1.8rem;">Stay Strong 💪</div>
+        <div class="message" style="font-size: 1.8rem;">Best of Luck 🍀</div>
+    </div>
+
+    <script>
+        // Show button after 2 seconds
+        setTimeout(() => {
+            document.getElementById('click-me').style.display = 'block';
+        }, 2000);
+
+        function showNextPage() {
+            document.getElementById('first-page').style.display = 'none';
+            document.getElementById('second-page').style.display = 'flex';
+            // Start intensive floating on second page
+            setInterval(createFloater, 150);
+        }
+
+        function createFloater() {
+            const symbols = ['🌸', '🌺', '🌹', '❤️', '💖', '✨', '🌼'];
+            const floater = document.createElement('div');
+            floater.className = 'floating';
+            floater.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            floater.style.left = Math.random() * 100 + 'vw';
+            floater.style.fontSize = Math.random() * 20 + 20 + 'px';
+            floater.style.duration = Math.random() * 3 + 2 + 's';
+            floater.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            floater.style.opacity = Math.random();
+            
+            document.body.appendChild(floater);
+
+            setTimeout(() => {
+                floater.remove();
+            }, 5000);
+        }
+
+        // Initial light floating for the first page
+        setInterval(createFloater, 500);
+    </script>
+</body>
+</html>
